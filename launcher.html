@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnifiedJarvis Launcher</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        .button .icon {
+            font-size: 3em;
+        }
+        .button .label {
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+        .button .description {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        .button.primary {
+            background: rgba(78, 204, 163, 0.3);
+            border-color: rgba(78, 204, 163, 0.5);
+        }
+        .button.primary:hover {
+            background: rgba(78, 204, 163, 0.5);
+        }
+        .info-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .info-box h3 {
+            margin-bottom: 15px;
+            color: #4ecca3;
+        }
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        .info-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .info-box li:last-child {
+            border-bottom: none;
+        }
+        .info-box strong {
+            color: #4ecca3;
+        }
+        .footer {
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+        .status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: rgba(78, 204, 163, 0.2);
+            border: 1px solid rgba(78, 204, 163, 0.5);
+            margin-bottom: 20px;
+        }
+        .instructions {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        .instructions code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 UnifiedJarvis</h1>
+        <p class="subtitle">AI Assistant with Voice & Text Modes</p>
+        
+        <div class="status">
+            ✅ Ready to Launch
+        </div>
+        
+        <div class="button-grid">
+            <a href="#" onclick="launchWebUI()" class="button primary">
+                <span class="icon">🌐</span>
+                <span class="label">Web UI</span>
+                <span class="description">Full web interface with all features</span>
+            </a>
+            
+            <a href="#" onclick="launchVoice()" class="button">
+                <span class="icon">🎙️</span>
+                <span class="label">Voice Mode</span>
+                <span class="description">Direct voice with sound output</span>
+            </a>
+            
+            <a href="#" onclick="launchCLI()" class="button">
+                <span class="icon">💻</span>
+                <span class="label">CLI Mode</span>
+                <span class="description">Command line interface</span>
+            </a>
+            
+            <a href="#" onclick="launchDocs()" class="button">
+                <span class="icon">📚</span>
+                <span class="label">Documentation</span>
+                <span class="description">Read the docs</span>
+            </a>
+        </div>
+        
+        <div class="instructions">
+            <strong>Quick Start:</strong> Click <strong>Web UI</strong> for the best experience, or <strong>Voice Mode</strong> for direct voice interaction.
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Available Features</h3>
+            <ul>
+                <li><strong>Voice Mode:</strong> Talk to Jarvis with real-time responses</li>
+                <li><strong>Text Mode:</strong> Chat interface with AI engines</li>
+                <li><strong>Memory:</strong> Store and retrieve information</li>
+                <li><strong>Multiple Engines:</strong> Gemini Live, Ollama, OpenAI, Anthropic</li>
+                <li><strong>Tools:</strong> Actions and capabilities</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Version 0.4.0 • <a href="MODERN-LAUNCHER.md" style="color: #4ecca3;">View Documentation</a></p>
+        </div>
+    </div>
+    
+    <script>
+        function launchWebUI() {
+            alert('To launch the Web UI:\n\n1. Double-click: modern_launcher.bat\n2. Or run: python -m unifiedjarvis.cli web\n3. Open browser to: http://127.0.0.1:8000');
+        }
+        
+        function launchVoice() {
+            alert('To launch Voice Mode:\n\n1. Double-click: simple_voice.bat\n2. Or run: python simple_voice.py\n3. Speak into your microphone\n4. Jarvis will respond with voice');
+        }
+        
+        function launchCLI() {
+            alert('To launch CLI Mode:\n\n1. Open terminal/command prompt\n2. Run: unifiedjarvis\n3. Or: python -m unifiedjarvis.cli\n4. Use commands like: voice, text, memory, etc.');
+        }
+        
+        function launchDocs() {
+            window.open('MODERN-LAUNCHER.md', '_blank');
+        }
+    </script>
+</body>
+</html>

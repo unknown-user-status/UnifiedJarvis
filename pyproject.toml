@@ -1,0 +1,126 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "UnifiedJarvis"
+version = "0.4.0"
+description = "Unified AI Assistant - OpenJarvis Framework + Jarvis-MK37 Voice Capabilities"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Unified Jarvis Contributors"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core OpenJarvis dependencies
+    "click>=8",
+    "datasets>=4.5.0",
+    "ddgs>=9.11.4",
+    "deepgram-sdk>=6.0.1",
+    "httpx>=0.27",
+    "openai>=1.30",
+    "pillow>=12.1.1",
+    "psutil>=7.2.2",
+    "pyautogui>=0.9.54",
+    "pygetwindow>=0.0.9",
+    "pyperclip>=1.11.0",
+    "rich>=13",
+    "sounddevice>=0.5.5",
+    "soundfile>=0.13.1",
+    "websockets>=15.0.1",
+    
+    # Jarvis-MK37 specific dependencies
+    "google-genai>=1.0",
+    "google-generativeai>=0.8.0",
+    "beautifulsoup4>=4.9.0",
+    "duckduckgo-search>=8.0.0",
+    "playwright>=1.40",
+    "opencv-python>=4.0.0",
+    "numpy>=1.24",
+    "mss>=10.0.0",
+    "comtypes>=1.4.0",
+    "pycaw>=20251023",
+    "win10toast>=0.9",
+    "send2trash>=2.1.0",
+    "youtube-transcript-api>=1.2.0",
+    "pywinauto>=0.6.9",
+    
+    # Additional unified dependencies
+    "pydantic>=2.0",
+    "tomlkit>=0.12",
+    "aiohttp>=3.9.0",
+    
+    # Simple voice mode dependencies
+    "speechrecognition>=3.10",
+    "pyttsx3>=2.90",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.4",
+    "pre-commit>=3.0",
+]
+inference-ollama = []  # Ollama is external
+inference-cloud = [
+    "openai>=1.30",
+    "anthropic>=0.30",
+    "google-genai>=1.0",
+]
+memory-faiss = [
+    "faiss-cpu>=1.7",
+    "sentence-transformers>=2.2",
+]
+memory-colbert = [
+    "colbert-ai>=0.2",
+    "torch>=2.0",
+]
+server = [
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+]
+speech-deepgram = ["deepgram-sdk>=3.0"]
+browser = ["playwright>=1.40"]
+desktop = ["pyautogui>=0.9.54", "pygetwindow>=0.0.9"]
+
+[project.urls]
+Homepage = "https://github.com/unified-jarvis/UnifiedJarvis"
+Documentation = "https://unified-jarvis.github.io/docs/"
+Repository = "https://github.com/unified-jarvis/UnifiedJarvis"
+
+[project.scripts]
+unifiedjarvis = "unifiedjarvis.cli:main"
+ujarvis = "unifiedjarvis.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unifiedjarvis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: requires running inference engine",
+    "cloud: requires cloud API keys",
+    "voice: requires microphone access",
+]
+
+[tool.ruff]
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
