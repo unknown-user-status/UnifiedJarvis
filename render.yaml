@@ -1,0 +1,13 @@
+# Render.com Configuration for UnifiedJarvis
+
+services:
+  - type: web
+    name: unifiedjarvis
+    env: python
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: gunicorn unifiedjarvis.ui.web_server:app -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:$PORT
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: PYTHON_VERSION
+        value: 3.11.9
